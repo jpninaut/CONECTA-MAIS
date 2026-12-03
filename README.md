@@ -1,31 +1,40 @@
-# Conecta+ — versão Bootstrap 5 (melhorada)
+# Conecta+ — Plataforma de Voluntariado
 
-Plataforma demonstrativa de voluntariado. 
+Plataforma digital de conexão entre pessoas e oportunidades de voluntariado.  
 Projeto acadêmico de Desenvolvimento de Interfaces.
 
-## Arquivos
-| Arquivo | Função |
-|---|---|
-| `index.html` | Página inicial: hero, busca, projetos, carrossel, como funciona, impacto, depoimentos, perfil, formulário, FAQ, rodapé |
-| `login.html` / `login.js` | Página de login demonstrativa (validação, mostrar senha, aviso de Caps Lock) |
-| `style.css` | Tokens de cor (claro, escuro, alto contraste), componentes, cursor, rolagem, impressão |
-| `common.js` | Tema, painel de acessibilidade, cursor personalizado e efeitos de rolagem (todas as páginas) |
-| `script.js` | Projetos, filtros, favoritos, modal, carrossel, formulário, contadores e menu ativo |
+## O que é?
+O **Conecta+** é uma plataforma digital criada para aproximar pessoas interessadas em realizar trabalho voluntário de projetos e iniciativas sociais que precisam de apoio.
 
-## Recursos
-- **Tema claro/escuro/automático** (segue o sistema, sem "piscar" ao carregar) e **alto contraste**.
-- **Painel de acessibilidade**: fonte até 150%, sublinhar links, espaçamento de texto, fonte de leitura fácil, reduzir animações, cursor personalizado. Preferências salvas no navegador.
-- **Carrossel** acessível (setas, indicadores, pausa/reprodução, pausa com foco, parado quando o movimento é reduzido).
-- **Cursor personalizado** (ponto + anel que cresce sobre elementos clicáveis), só com mouse e sem reduzir animações.
-- **Rolagem**: barra de progresso, cabeçalho com sombra, menu que destaca a seção atual (ScrollSpy), aparição dos blocos, leve paralaxe no sol do hero e botão "voltar ao topo".
-- **Filtros** por texto (ignora acentos), categoria, local e disponibilidade, ordenação e favoritos.
-- **Formulário** com validação corrigida (e-mail, nome, telefone com máscara, consentimento), resumo de erros e contador de caracteres.
+A proposta é facilitar o acesso ao voluntariado, tornando mais simples encontrar oportunidades e participar de ações que geram impacto positivo na sociedade.
 
-## Correções em relação à versão anterior
-- Regex de e-mail e de nome (barras duplas `\\s` impediam qualquer e-mail de ser validado).
-- Contrastes que ficavam abaixo de 4,5:1 (texto secundário, links `.text-success`, número dos passos, dourado sobre verde).
-- Valor "voluntários" duplicado nos cards; contadores leem o valor final em leitores de tela.
+## O que faz / Para que serve?
+- **Busca de oportunidades:** permite encontrar projetos e iniciativas de voluntariado.
+- **Filtros personalizados:** organiza as oportunidades por categoria, localidade e disponibilidade.
+- **Projetos favoritos:** permite salvar iniciativas de interesse.
+- **Acessibilidade:** oferece recursos para personalizar a experiência de navegação.
+- **Interface intuitiva:** facilita a navegação e a descoberta de oportunidades.
+- **Formulário de interesse:** permite manifestar interesse em participar de uma iniciativa.
 
+## Valor / Diferencial
+- **Conexão:** aproxima pessoas que desejam ajudar de projetos que precisam de voluntários.
+- **Praticidade:** reúne diferentes oportunidades em uma única plataforma.
+- **Acessibilidade:** valoriza uma experiência digital mais inclusiva.
+- **Personalização:** permite que cada usuário encontre oportunidades de acordo com seus interesses e disponibilidade.
+- **Impacto social:** incentiva a participação em iniciativas que contribuem para a transformação da sociedade.
+
+O diferencial do Conecta+ está em utilizar a tecnologia para facilitar o acesso ao voluntariado e transformar a vontade de ajudar em oportunidades reais de participação.
+
+## Frase de impacto (Slogan)
+
+**"Conecte seu tempo a causas que transformam vidas."**
+
+Cada pessoa tem algo a oferecer. Pequenas atitudes podem gerar grandes transformações.
+
+## Sobre o projeto
+Projeto acadêmico desenvolvido para a disciplina de **Desenvolvimento de Interfaces**, com foco em UI/UX, acessibilidade e desenvolvimento web.
+
+**Observação:** a plataforma é demonstrativa. Os dados apresentados são fictícios e as informações inseridas não são enviadas para um servidor.
 ## Observações
 Todos os dados são fictícios. Nada é enviado a servidor. Somente preferências de acessibilidade e ids de projetos favoritos ficam no `localStorage`.
 
