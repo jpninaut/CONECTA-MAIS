@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conecta+ aproxima pessoas de projetos sociais. Encontre uma causa e faça parte da mudança.">
+  <meta name="theme-color" content="#236B4A">
+  <title>Conecta+ | Encontre uma causa. Faça parte da mudança.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23236B4A'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EC%2B%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Aplica as preferências salvas antes da pintura da página (evita "piscar" ao trocar o tema). -->
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('conecta:prefs') || '{}');
+        var d = document.documentElement;
+        var t = p.theme || 'auto';
+        if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.setAttribute('data-bs-theme', t);
+        d.dataset.font = p.font || 0;
+        d.dataset.contrast = p.contrast ? 'high' : 'normal';
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+<!-- Ícones reutilizáveis (decorativos) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2" fill="currentColor"/><path d="M5 8.5h14M12 8.5v5m0 0-3.5 7m3.5-7 3.5 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.5 8 3.3 5 6.4 5c2 0 3.5 1.2 5.6 3.4C14.1 6.2 15.6 5 17.6 5c3.1 0 4.9 3 3.7 6.2-1.8 4.7-9.3 9.3-9.3 9.3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Pular para o conteúdo</a>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+<header class="sticky-top site-header" id="siteHeader">
+  <nav class="navbar navbar-expand-xl border-bottom" aria-label="Navegação principal">
+    <div class="container">
+      <a class="navbar-brand fw-bold brand" href="#inicio" aria-label="Conecta+, ir para o início"><span class="brand-mark" aria-hidden="true">C+</span> Conecta<span>+</span></a>
+      <div class="d-flex align-items-center gap-2 order-xl-last">
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Tema escuro" title="Alternar tema claro/escuro"><svg class="icon" aria-hidden="true"><use href="#i-contrast"/></svg></button>
+        <button class="icon-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#a11yPanel" aria-controls="a11yPanel" aria-label="Abrir opções de acessibilidade" title="Acessibilidade"><svg class="icon" aria-hidden="true"><use href="#i-access"/></svg></button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Abrir menu"><span class="navbar-toggler-icon"></span></button>
+      </div>
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-2" id="navMenu">
+          <li class="nav-item"><a class="nav-link" href="#projetos">Projetos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#destaques">Destaques</a></li>
+          <li class="nav-item"><a class="nav-link" href="#como-funciona">Como funciona</a></li>
+          <li class="nav-item"><a class="nav-link" href="#impacto">Impacto</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-user"/></svg> Entrar</a></li>
+          <li class="nav-item ms-xl-2"><a class="btn btn-conecta" href="#participar">Quero ser voluntário</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <noscript><div class="container pt-3"><div class="notice">Este site usa JavaScript para filtros, formulário e preferências de acessibilidade. Sem ele, o conteúdo estático continua disponível.</div></div></noscript>
+
+  <!-- HERO -->
+  <section class="hero py-5" id="inicio" aria-labelledby="heroTitle">
+    <div class="container py-lg-4">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal">
+          <p class="eyebrow">PEQUENAS ATITUDES, GRANDES MUDANÇAS</p>
+          <h1 id="heroTitle" class="display-4 fw-bold">Encontre uma causa. <span>Faça parte da mudança.</span></h1>
+          <p class="lead text-secondary my-4">Conectamos pessoas dispostas a fazer a diferença a iniciativas que transformam comunidades. Descubra uma causa que combina com você e comece por onde está.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a class="btn btn-conecta btn-lg" href="#projetos">Encontrar projetos →</a>
+            <a class="btn btn-outline-conecta btn-lg" href="#participar">Quero ser voluntário</a>
+          </div>
+          <p class="mt-4 mb-0 small text-secondary">Um movimento feito por pessoas. Todo mundo pode contribuir.</p>
+        </div>
+        <div class="col-lg-6 reveal" style="--i:1">
+          <div class="hero-illustration">
+            <svg class="scene" viewBox="0 0 560 420" role="img" aria-labelledby="heroArtTitle" preserveAspectRatio="xMidYMid slice">
+              <title id="heroArtTitle">Ilustração de pessoas cuidando de uma horta comunitária ao pôr do sol</title>
+              <rect class="s-sky" width="560" height="420"/>
+              <circle class="s-sun sun" cx="440" cy="92" r="44"/>
+              <path class="s-hill1" d="M0 290 Q140 215 290 280 T560 262 V420 H0Z"/>
+              <path class="s-hill2" d="M0 335 Q170 280 330 330 T560 316 V420 H0Z"/>
+              <g class="s-sprout"><path d="M60 392v-28M60 378c-12 0-18-8-18-18 12 0 18 8 18 18zM60 372c10 0 16-7 16-16-10 0-16 7-16 16z"/><path d="M130 398v-26M130 384c-11 0-17-8-17-17 11 0 17 8 17 17zM130 378c9 0 15-6 15-15-9 0-15 6-15 15z"/><path d="M470 394v-30M470 380c-12 0-18-8-18-18 12 0 18 8 18 18zM470 374c10 0 16-7 16-16-10 0-16 7-16 16z"/></g>
+              <g><circle class="s-p1" cx="200" cy="262" r="20"/><rect class="s-p1b" x="178" y="284" width="44" height="86" rx="22"/>
+                 <circle class="s-p2" cx="290" cy="248" r="22"/><rect class="s-p2b" x="266" y="272" width="48" height="98" rx="24"/>
+                 <circle class="s-p3" cx="378" cy="266" r="19"/><rect class="s-p3b" x="357" y="287" width="42" height="83" rx="21"/></g>
+            </svg>
+            <div class="illustration-note">Fazer o bem começa com você</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSCA -->
+  <section class="container filter-panel py-4 px-3 px-lg-4 my-4 reveal" aria-labelledby="searchTitle">
+    <p class="eyebrow mb-1">ENCONTRE SUA CAUSA</p>
+    <h2 class="h3 mb-3" id="searchTitle">Qual mudança você quer fazer?</h2>
+    <form id="filterForm" class="row g-3" role="search" aria-label="Buscar projetos">
+      <div class="col-md-6 col-xl-3"><label class="form-label" for="searchInput">Buscar projetos</label><input class="form-control" id="searchInput" type="search" placeholder="Nome ou palavra-chave" autocomplete="off"></div>
+      <div class="col-md-6 col-xl-2"><label class="form-label" for="categoryFilter">Categoria</label><select class="form-select" id="categoryFilter"><option value="">Todas as causas</option><option>Educação</option><option>Meio ambiente</option><option>Proteção animal</option><option>Inclusão social</option><option>Tecnologia</option><option>Comunidade</option></select></div>
+      <div class="col-md-6 col-xl-2"><label class="form-label" for="locationFilter">Localização</label><select class="form-select" id="locationFilter"><option value="">Todas</option><option>Asa Norte</option><option>Asa Sul</option><option>Taguatinga</option><option>Ceilândia</option><option>Online</option></select></div>
+      <div class="col-md-6 col-xl-2"><label class="form-label" for="availabilityFilter">Disponibilidade</label><select class="form-select" id="availabilityFilter"><option value="">Qualquer horário</option><option>Fins de semana</option><option>Dias úteis</option><option>Flexível</option><option>Online</option></select></div>
+      <div class="col-md-6 col-xl-3"><label class="form-label" for="sortSelect">Ordenar por</label><select class="form-select" id="sortSelect"><option value="default">Destaques</option><option value="name">Nome (A a Z)</option><option value="volunteers">Mais voluntários</option></select></div>
+      <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+        <div class="form-check mb-0"><input class="form-check-input" type="checkbox" id="onlyFavorites"><label class="form-check-label" for="onlyFavorites">Somente favoritos <span class="badge badge-soft" id="favCount">0</span></label></div>
+        <div class="ms-md-auto d-flex gap-2"><button class="btn btn-conecta" type="submit">Aplicar filtros</button><button class="btn btn-outline-conecta" id="clearFilters" type="button">Limpar</button></div>
+      </div>
+    </form>
+  </section>
+
+  <!-- PROJETOS -->
+  <section class="container py-5" id="projetos" aria-labelledby="projetosTitle">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div><p class="eyebrow mb-1">OPORTUNIDADES EM DESTAQUE</p><h2 id="projetosTitle">Projetos que precisam de você</h2><p class="text-secondary mb-0">Projetos fictícios para demonstrar a plataforma.</p></div>
+      <span class="badge rounded-pill badge-soft fs-6" id="resultCount" role="status" aria-live="polite">6 projetos</span>
+    </div>
+    <div class="row g-4" id="projectGrid"></div>
+    <div class="empty-state text-center p-5" id="emptyState" hidden><div class="fs-1" aria-hidden="true">🔎</div><h3>Nenhum projeto encontrado</h3><p>Tente mudar os filtros ou usar outras palavras.</p><button class="btn btn-outline-conecta" id="emptyClear" type="button">Limpar filtros</button></div>
+    <p class="small text-secondary text-center mt-4">Os projetos, números e organizações são fictícios.</p>
+  </section>
+
+  <!-- CARROSSEL -->
+  <section class="section-soft py-5" id="destaques" aria-labelledby="destaquesTitle">
+    <div class="container py-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div><p class="eyebrow mb-1">HISTÓRIAS EM DESTAQUE</p><h2 id="destaquesTitle">Causas que estão mobilizando a cidade</h2></div>
+        <button class="btn btn-outline-conecta d-inline-flex align-items-center gap-2" id="carouselToggle" type="button" aria-pressed="false"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-pause"/></svg><span>Pausar</span></button>
+      </div>
+      <div id="storyCarousel" class="carousel slide story-carousel" aria-roledescription="carrossel" aria-label="Histórias em destaque">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#storyCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1 de 4"></button>
+          <button type="button" data-bs-target="#storyCarousel" data-bs-slide-to="1" aria-label="Slide 2 de 4"></button>
+          <button type="button" data-bs-target="#storyCarousel" data-bs-slide-to="2" aria-label="Slide 3 de 4"></button>
+          <button type="button" data-bs-target="#storyCarousel" data-bs-slide-to="3" aria-label="Slide 4 de 4"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active" role="group" aria-roledescription="slide" aria-label="1 de 4">
+            <div class="story-slide row g-0">
+              <div class="col-md-6 story-art story-art--1"><svg class="scene" viewBox="0 0 640 400" role="img" aria-label="Ilustração de livros abertos sobre uma colina"><rect class="s-sky" width="640" height="400"/><circle class="s-sun" cx="500" cy="90" r="40"/><path class="s-hill1" d="M0 270 Q180 200 340 262 T640 240 V400 H0Z"/><path class="s-hill2" d="M0 330 Q200 280 380 322 T640 310 V400 H0Z"/><g class="s-obj"><path d="M210 250l110-26 110 26v70l-110-26-110 26z"/><path class="s-obj2" d="M320 224v70"/></g></svg></div>
+              <div class="col-md-6 story-text"><span class="badge badge-soft mb-2">Educação · Ceilândia</span><h3>Leitura para Todos</h3><p>Rodas de leitura aos fins de semana aproximam crianças dos livros e ajudam no reforço escolar. Qualquer pessoa que goste de ler pode participar.</p><button class="btn btn-conecta" type="button" data-open-project="leitura">Ver detalhes do projeto</button></div>
+            </div>
+          </div>
+          <div class="carousel-item" role="group" aria-roledescription="slide" aria-label="2 de 4">
+            <div class="story-slide row g-0">
+              <div class="col-md-6 story-art story-art--2"><svg class="scene" viewBox="0 0 640 400" role="img" aria-label="Ilustração de brotos crescendo em canteiros de uma horta"><rect class="s-sky" width="640" height="400"/><circle class="s-sun" cx="520" cy="84" r="38"/><path class="s-hill1" d="M0 260 Q170 205 330 258 T640 244 V400 H0Z"/><path class="s-hill2" d="M0 320 Q210 276 400 316 T640 304 V400 H0Z"/><g class="s-obj"><path d="M320 330v-90M320 290c-34 0-52-22-52-50 34 0 52 22 52 50zM320 268c30 0 46-20 46-46-30 0-46 20-46 46z"/></g></svg></div>
+              <div class="col-md-6 story-text"><span class="badge badge-soft mb-2">Meio ambiente · Asa Norte</span><h3>Horta Viva</h3><p>Uma horta comunitária que ensina cultivo sustentável. Não é preciso saber plantar: a equipe orienta cada passo.</p><button class="btn btn-conecta" type="button" data-open-project="horta">Ver detalhes do projeto</button></div>
+            </div>
+          </div>
+          <div class="carousel-item" role="group" aria-roledescription="slide" aria-label="3 de 4">
+            <div class="story-slide row g-0">
+              <div class="col-md-6 story-art story-art--3"><svg class="scene" viewBox="0 0 640 400" role="img" aria-label="Ilustração de pegadas de animais e um coração"><rect class="s-sky" width="640" height="400"/><circle class="s-sun" cx="130" cy="86" r="36"/><path class="s-hill1" d="M0 280 Q200 220 380 276 T640 254 V400 H0Z"/><path class="s-hill2" d="M0 335 Q220 290 420 330 T640 318 V400 H0Z"/><g class="s-obj"><ellipse cx="320" cy="290" rx="48" ry="38"/><ellipse cx="248" cy="238" rx="19" ry="25"/><ellipse cx="296" cy="212" rx="19" ry="26"/><ellipse cx="344" cy="212" rx="19" ry="26"/><ellipse cx="392" cy="238" rx="19" ry="25"/></g></svg></div>
+              <div class="col-md-6 story-text"><span class="badge badge-soft mb-2">Proteção animal · Taguatinga</span><h3>Patinhas Acolhidas</h3><p>Campanhas de adoção responsável, organização de doações e divulgação de animais que procuram um lar. Horário flexível.</p><button class="btn btn-conecta" type="button" data-open-project="patinhas">Ver detalhes do projeto</button></div>
+            </div>
+          </div>
+          <div class="carousel-item" role="group" aria-roledescription="slide" aria-label="4 de 4">
+            <div class="story-slide row g-0">
+              <div class="col-md-6 story-art story-art--4"><svg class="scene" viewBox="0 0 640 400" role="img" aria-label="Ilustração de um notebook com uma conexão entre pessoas"><rect class="s-sky" width="640" height="400"/><circle class="s-sun" cx="540" cy="80" r="36"/><path class="s-hill1" d="M0 290 Q190 230 360 284 T640 262 V400 H0Z"/><path class="s-hill2" d="M0 338 Q230 296 430 334 T640 322 V400 H0Z"/><g class="s-obj"><rect x="222" y="196" width="196" height="120" rx="10"/><path class="s-obj2" d="M196 330h248l-14 20H210z"/><circle class="s-obj2" cx="320" cy="256" r="26"/></g></svg></div>
+              <div class="col-md-6 story-text"><span class="badge badge-soft mb-2">Tecnologia · Online</span><h3>Conexão Digital</h3><p>Ensine habilidades digitais básicas e ajude pessoas a navegar com segurança. Você participa de onde estiver.</p><button class="btn btn-conecta" type="button" data-open-project="digital">Ver detalhes do projeto</button></div>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#storyCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Slide anterior</span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#storyCarousel" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Próximo slide</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="py-5" id="como-funciona" aria-labelledby="comoTitle">
+    <div class="container py-3">
+      <div class="text-center mx-auto section-intro reveal"><p class="eyebrow">SEM COMPLICAÇÃO</p><h2 id="comoTitle">Fazer parte é mais simples do que parece</h2><p class="text-secondary">Quatro passos para transformar vontade em atitude.</p></div>
+      <div class="row g-3 mt-4">
+        <div class="col-sm-6 col-lg-3 reveal"><article class="step-card h-100"><span class="step-number" aria-hidden="true">01</span><div class="step-icon" aria-hidden="true">⌕</div><h3 class="h5">Encontre uma causa</h3><p>Explore temas e oportunidades que tenham a ver com você.</p></article></div>
+        <div class="col-sm-6 col-lg-3 reveal" style="--i:1"><article class="step-card h-100"><span class="step-number" aria-hidden="true">02</span><div class="step-icon" aria-hidden="true">♡</div><h3 class="h5">Escolha um projeto</h3><p>Confira detalhes, requisitos e disponibilidade.</p></article></div>
+        <div class="col-sm-6 col-lg-3 reveal" style="--i:2"><article class="step-card h-100"><span class="step-number" aria-hidden="true">03</span><div class="step-icon" aria-hidden="true">✉</div><h3 class="h5">Demonstre interesse</h3><p>Preencha o formulário demonstrativo.</p></article></div>
+        <div class="col-sm-6 col-lg-3 reveal" style="--i:3"><article class="step-card h-100"><span class="step-number" aria-hidden="true">04</span><div class="step-icon" aria-hidden="true">✳</div><h3 class="h5">Faça parte da mudança</h3><p>Procure os canais oficiais de uma iniciativa real.</p></article></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACTO -->
+  <section class="impact-section py-5" id="impacto" aria-labelledby="impactoTitle">
+    <div class="container py-3">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal"><p class="eyebrow eyebrow-light">IMPACTO COLETIVO</p><h2 id="impactoTitle">Quando a gente se une, a mudança aparece.</h2><p>Os indicadores abaixo são ilustrativos e mostram como resultados poderiam aparecer na plataforma.</p><a class="impact-link" href="#projetos">Encontre uma oportunidade →</a></div>
+        <div class="col-lg-6 reveal" style="--i:1">
+          <div class="row g-3 stats-panel">
+            <div class="col-6 stat" role="group" aria-label="1.280 voluntários"><strong data-target="1280" aria-hidden="true">0</strong><span aria-hidden="true">voluntários</span></div>
+            <div class="col-6 stat" role="group" aria-label="64 projetos"><strong data-target="64" aria-hidden="true">0</strong><span aria-hidden="true">projetos</span></div>
+            <div class="col-6 stat" role="group" aria-label="38 organizações"><strong data-target="38" aria-hidden="true">0</strong><span aria-hidden="true">organizações</span></div>
+            <div class="col-6 stat" role="group" aria-label="7.420 horas de voluntariado"><strong data-target="7420" aria-hidden="true">0</strong><span aria-hidden="true">horas de voluntariado</span></div>
+            <p class="small mb-0">Números fictícios para fins acadêmicos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="container py-5" aria-labelledby="histTitle">
+    <div class="mb-4 reveal"><p class="eyebrow">HISTÓRIAS QUE INSPIRAM</p><h2 id="histTitle">Gente comum, impacto de verdade</h2><p class="text-secondary">Depoimentos fictícios para ilustrar a experiência.</p></div>
+    <div class="row g-3">
+      <div class="col-lg-4 reveal"><figure class="testimonial h-100"><div class="quote" aria-hidden="true">“</div><blockquote>Comecei ajudando uma vez por mês e descobri que algumas horas podem fazer diferença na rotina de uma criança.</blockquote><figcaption><strong>Marina Costa</strong><span>Voluntária em educação</span></figcaption></figure></div>
+      <div class="col-lg-4 reveal" style="--i:1"><figure class="testimonial h-100"><div class="quote" aria-hidden="true">“</div><blockquote>O projeto me aproximou do meu bairro. Hoje conheço pessoas que querem cuidar dos espaços públicos.</blockquote><figcaption><strong>Rafael Lima</strong><span>Voluntário comunitário</span></figcaption></figure></div>
+      <div class="col-lg-4 reveal" style="--i:2"><figure class="testimonial h-100"><div class="quote" aria-hidden="true">“</div><blockquote>Compartilhei o que sei de tecnologia e aprendi muito ouvindo as histórias de outras pessoas.</blockquote><figcaption><strong>Bianca Alves</strong><span>Voluntária em tecnologia</span></figcaption></figure></div>
+    </div>
+  </section>
+
+  <!-- PERFIL -->
+  <section class="section-soft py-5" id="perfil" aria-labelledby="perfilTitle">
+    <div class="container py-3">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5 reveal"><p class="eyebrow">SUA JORNADA TAMBÉM CONTA</p><h2 id="perfilTitle">Cada hora dedicada faz parte da história.</h2><p class="text-secondary">Perfil visual demonstrativo; não há autenticação real.</p><a class="link-brand fw-bold" href="#participar">Comece sua jornada →</a></div>
+        <div class="col-lg-7 reveal" style="--i:1">
+          <article class="profile-card">
+            <div class="d-flex align-items-center gap-3"><div class="profile-avatar" aria-hidden="true">LM</div><div><span class="eyebrow small">PERFIL DEMONSTRATIVO</span><h3 class="h5 mb-1">Lucas Martins</h3><p class="small mb-0">Voluntário desde março de 2025</p></div></div>
+            <div class="row text-center profile-metrics my-4"><div class="col"><strong>6</strong><span>projetos</span></div><div class="col"><strong>48h</strong><span>dedicadas</span></div><div class="col"><strong>3</strong><span>conquistas</span></div></div>
+            <h4 class="h6">Áreas de interesse</h4>
+            <div class="d-flex flex-wrap gap-2 mb-4"><span class="interest-tag">Educação</span><span class="interest-tag">Meio ambiente</span><span class="interest-tag">Tecnologia</span></div>
+            <div class="achievement"><span aria-hidden="true">✳</span><span><strong>Próxima conquista: 50 horas</strong><small>Conquista ilustrativa · faltam 2 horas</small>
+              <div class="progress mt-2" role="progressbar" aria-label="Progresso até 50 horas" aria-valuenow="48" aria-valuemin="0" aria-valuemax="50"><div class="progress-bar" style="width:96%"></div></div></span></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULÁRIO -->
+  <section class="container py-5" id="participar" aria-labelledby="participarTitle">
+    <div class="row g-5">
+      <div class="col-lg-5 reveal"><p class="eyebrow">SUA PRÓXIMA ATITUDE COMEÇA AQUI</p><h2 id="participarTitle">Vamos encontrar seu jeito de contribuir?</h2><p class="text-secondary">Indique a oportunidade que chamou sua atenção. O formulário é apenas demonstrativo.</p>
+        <ul class="benefits"><li>Não é necessário ter experiência anterior.</li><li>Escolha uma causa compatível com sua rotina.</li><li>Os dados não serão enviados nem armazenados.</li></ul></div>
+      <div class="col-lg-7 reveal" style="--i:1">
+        <form id="participationForm" class="form-panel" novalidate aria-labelledby="formTitle">
+          <h3 class="h4" id="formTitle">Quero demonstrar interesse</h3>
+          <p class="small text-secondary">Os campos com <span aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> são obrigatórios.</p>
+          <div id="errorSummary" class="error-summary" role="alert" tabindex="-1" hidden></div>
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label" for="fullName">Nome completo *</label><input class="form-control" id="fullName" name="fullName" required autocomplete="name" aria-describedby="nameError"><small class="field-error" id="nameError"></small></div>
+            <div class="col-md-6"><label class="form-label" for="email">E-mail *</label><input class="form-control" id="email" name="email" type="email" required autocomplete="email" inputmode="email" aria-describedby="emailError"><small class="field-error" id="emailError"></small></div>
+            <div class="col-md-6"><label class="form-label" for="phone">Telefone (opcional)</label><input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(61) 91234-5678" aria-describedby="phoneError"><small class="field-error" id="phoneError"></small></div>
+            <div class="col-md-6"><label class="form-label" for="chosenProject">Projeto escolhido *</label><select class="form-select" id="chosenProject" required aria-describedby="projectError"><option value="">Selecione um projeto</option></select><small class="field-error" id="projectError"></small></div>
+            <div class="col-md-6"><label class="form-label" for="interestArea">Área de interesse *</label><select class="form-select" id="interestArea" required aria-describedby="areaError"><option value="">Selecione uma área</option><option>Educação</option><option>Meio ambiente</option><option>Proteção animal</option><option>Inclusão social</option><option>Tecnologia</option><option>Comunidade</option><option>Outra</option></select><small class="field-error" id="areaError"></small></div>
+            <div class="col-md-6"><label class="form-label" for="availability">Disponibilidade *</label><select class="form-select" id="availability" required aria-describedby="availabilityError"><option value="">Selecione</option><option>Durante a semana</option><option>Fins de semana</option><option>Horários flexíveis</option><option>Somente online</option></select><small class="field-error" id="availabilityError"></small></div>
+            <div class="col-12"><label class="form-label" for="message">Conte um pouco sobre seu interesse (opcional)</label><textarea class="form-control" id="message" rows="3" maxlength="300" aria-describedby="messageCount"></textarea><small class="text-secondary" id="messageCount">0 de 300 caracteres</small></div>
+            <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="consent" required aria-describedby="consentError"><label class="form-check-label" for="consent">Entendo que este formulário é uma demonstração e que nenhum dado será enviado ou salvo. *</label></div><small class="field-error" id="consentError"></small></div>
+          </div>
+          <button class="btn btn-conecta w-100 mt-3" type="submit">Conferir meus dados →</button>
+          <div id="formFeedback" class="form-feedback mt-3" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-soft py-5" id="faq" aria-labelledby="faqTitle">
+    <div class="container py-3">
+      <div class="row g-5">
+        <div class="col-lg-4"><p class="eyebrow">DÚVIDAS FREQUENTES</p><h2 id="faqTitle">Quer saber mais?</h2><p class="text-secondary">Respostas rápidas para começar com segurança.</p><a href="mailto:contato@conectamais.exemplo" class="link-brand fw-bold">Fale com a gente →</a></div>
+        <div class="col-lg-8">
+          <div class="accordion" id="faqAccordion">
+            <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">Preciso ter experiência para ser voluntário?</button></h3><div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">Não necessariamente. Muitas iniciativas recebem iniciantes e oferecem orientação. Confira os requisitos de cada projeto.</div></div></div>
+            <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Existe idade mínima para participar?</button></h3><div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Depende da organização e da atividade. Menores podem precisar de autorização de um responsável.</div></div></div>
+            <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Posso participar de um projeto online?</button></h3><div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Sim. Algumas oportunidades podem ser remotas, como orientação digital e produção de materiais.</div></div></div>
+            <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">Como funciona o cadastro de um projeto?</button></h3><div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Em uma plataforma real, a organização enviaria dados institucionais para verificação. Esse recurso não está implementado aqui.</div></div></div>
+            <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">O formulário garante minha inscrição?</button></h3><div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Não. O formulário é demonstrativo e não envia dados. Procure os canais oficiais da organização.</div></div></div>
+            <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">Como ajusto o site às minhas necessidades?</button></h3><div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Use o botão de acessibilidade no topo da página. Ele permite trocar o tema (claro, escuro ou automático), aumentar a fonte, ativar alto contraste, destacar links, aumentar o espaçamento do texto, reduzir animações e desligar o cursor personalizado. Suas escolhas ficam salvas neste navegador.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer py-5">
+  <div class="container">
+    <div class="row g-4 pb-4">
+      <div class="col-lg-5"><a class="navbar-brand brand text-white" href="#inicio"><span class="brand-mark" aria-hidden="true">C+</span> Conecta+</a><p class="mt-3">Encontre uma causa. Faça parte da mudança. Aproximamos pessoas de iniciativas que fortalecem a comunidade.</p><span class="small">Projeto acadêmico demonstrativo.</span></div>
+      <nav class="col-6 col-lg-2" aria-label="Explore"><h2 class="h6">Explore</h2><a href="#projetos">Projetos</a><a href="#destaques">Destaques</a><a href="#como-funciona">Como funciona</a><a href="#impacto">Impacto</a><a href="#faq">FAQ</a></nav>
+      <nav class="col-6 col-lg-2" aria-label="Participe"><h2 class="h6">Participe</h2><a href="#participar">Ser voluntário</a><a href="login.html">Entrar</a><a href="#perfil">Perfil demonstrativo</a></nav>
+      <div class="col-lg-3"><h2 class="h6">Contato</h2><a href="mailto:contato@conectamais.exemplo">contato@conectamais.exemplo</a><span>Brasília, DF — Brasil</span><p class="small mt-2">Redes sociais ilustrativas: Instagram · LinkedIn</p></div>
+    </div>
+    <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>© <span id="currentYear">2026</span> Conecta+. Conteúdo fictício.</span>
+      <span><a href="#legalModal" class="policy-link d-inline" data-legal="privacy" data-bs-toggle="modal">Política de privacidade</a> · <a href="#legalModal" class="policy-link d-inline" data-legal="terms" data-bs-toggle="modal">Termos de uso</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Modal: detalhes do projeto -->
+<div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header"><span class="eyebrow mb-0">CONHEÇA A INICIATIVA</span><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar detalhes"></button></div>
+      <div class="modal-body p-4">
+        <div class="display-5 mb-2" id="modalIcon" aria-hidden="true"></div>
+        <span class="badge badge-soft" id="modalCategory">Categoria</span>
+        <h2 id="modalTitle" class="h3 mt-3"></h2>
+        <p id="modalDescription"></p>
+        <dl class="row g-3 modal-facts">
+          <div class="col-md-6"><dt>Organização responsável</dt><dd id="modalOrganization"></dd></div>
+          <div class="col-md-6"><dt>Localização</dt><dd id="modalLocation"></dd></div>
+          <div class="col-md-6"><dt>Disponibilidade</dt><dd id="modalAvailability"></dd></div>
+          <div class="col-md-6"><dt>Carga horária</dt><dd id="modalHours"></dd></div>
+          <div class="col-12"><dt>Requisitos</dt><dd id="modalRequirements"></dd></div>
+        </dl>
+        <h3 class="h5 mt-4">Objetivos da iniciativa</h3>
+        <p id="modalObjectives"></p>
+        <p class="small text-secondary">Informações fictícias. O botão de interesse apenas preenche o formulário demonstrativo.</p>
+      </div>
+      <div class="modal-footer"><button class="btn btn-outline-conecta" data-bs-dismiss="modal" type="button">Voltar aos projetos</button><button class="btn btn-conecta" id="modalInterest" type="button">Tenho interesse →</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: privacidade e termos -->
+<div class="modal fade" id="legalModal" tabindex="-1" aria-labelledby="legalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header"><h2 class="h5 mb-0" id="legalTitle">Política de privacidade</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div>
+      <div class="modal-body" id="legalBody"></div>
+      <div class="modal-footer"><button class="btn btn-conecta" data-bs-dismiss="modal" type="button">Entendi</button></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

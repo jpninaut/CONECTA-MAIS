@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Página de login demonstrativa do Conecta+. Nenhuma conta real é acessada.">
+  <meta name="theme-color" content="#236B4A">
+  <title>Entrar | Conecta+</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23236B4A'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EC%2B%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('conecta:prefs') || '{}');
+        var d = document.documentElement;
+        var t = p.theme || 'auto';
+        if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.setAttribute('data-bs-theme', t);
+        d.dataset.font = p.font || 0;
+        d.dataset.contrast = p.contrast ? 'high' : 'normal';
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="login.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2" fill="currentColor"/><path d="M5 8.5h14M12 8.5v5m0 0-3.5 7m3.5-7 3.5 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.3 6.4A17 17 0 0 0 2 12s3.6 7 10 7c1.7 0 3.2-.4 4.5-1M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Pular para o conteúdo</a>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+<header class="sticky-top site-header" id="siteHeader">
+  <nav class="navbar border-bottom" aria-label="Navegação principal">
+    <div class="container">
+      <a class="navbar-brand fw-bold brand" href="index.html" aria-label="Conecta+, voltar ao início"><span class="brand-mark" aria-hidden="true">C+</span> Conecta<span>+</span></a>
+      <div class="d-flex align-items-center gap-2">
+        <a class="btn btn-outline-conecta d-none d-sm-inline-block" href="index.html">← Voltar ao início</a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Tema escuro" title="Alternar tema claro/escuro"><svg class="icon" aria-hidden="true"><use href="#i-contrast"/></svg></button>
+        <button class="icon-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#a11yPanel" aria-controls="a11yPanel" aria-label="Abrir opções de acessibilidade" title="Acessibilidade"><svg class="icon" aria-hidden="true"><use href="#i-access"/></svg></button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1" class="login-page py-5">
+  <div class="container">
+    <div class="row justify-content-center align-items-center g-5">
+      <div class="col-lg-5 d-none d-lg-block">
+        <p class="eyebrow">BEM-VINDO DE VOLTA</p>
+        <h1 class="display-6 fw-bold">Continue de onde parou.</h1>
+        <p class="text-secondary">Acompanhe suas horas, seus projetos favoritos e suas conquistas como voluntário.</p>
+        <ul class="benefits"><li>Perfil com horas dedicadas e conquistas.</li><li>Projetos favoritos em um só lugar.</li><li>Preferências de acessibilidade lembradas.</li></ul>
+      </div>
+      <div class="col-md-9 col-lg-6 col-xl-5">
+        <form id="loginForm" class="form-panel" novalidate aria-labelledby="loginTitle">
+          <h2 class="h3" id="loginTitle">Entrar no Conecta+</h2>
+          <p class="small text-secondary">Página demonstrativa: nenhuma conta real é acessada e nenhum dado é enviado.</p>
+          <div id="loginSummary" class="error-summary" role="alert" tabindex="-1" hidden></div>
+          <div class="mb-3">
+            <label class="form-label" for="loginEmail">E-mail</label>
+            <input class="form-control" id="loginEmail" type="email" autocomplete="username" inputmode="email" required aria-describedby="loginEmailError">
+            <small class="field-error" id="loginEmailError"></small>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="loginPassword">Senha</label>
+            <div class="input-group">
+              <input class="form-control" id="loginPassword" type="password" autocomplete="current-password" required minlength="8" aria-describedby="loginPasswordHelp loginPasswordError">
+              <button class="btn btn-outline-conecta" type="button" id="togglePassword" aria-pressed="false" aria-label="Mostrar senha"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
+            </div>
+            <small class="text-secondary d-block" id="loginPasswordHelp">Mínimo de 8 caracteres.</small>
+            <small class="field-error" id="loginPasswordError"></small>
+            <small class="field-error" id="capsWarning" role="status" hidden>Caps Lock está ativado.</small>
+          </div>
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div class="form-check mb-0"><input class="form-check-input" type="checkbox" id="rememberMe"><label class="form-check-label" for="rememberMe">Manter conectado</label></div>
+            <button class="btn btn-link link-brand p-0 fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#forgotBox" aria-expanded="false" aria-controls="forgotBox">Esqueci minha senha</button>
+          </div>
+          <div class="collapse" id="forgotBox"><div class="notice mb-3">Em uma plataforma real, enviaríamos um link de recuperação para o seu e-mail. Aqui isso é apenas demonstrativo.</div></div>
+          <button class="btn btn-conecta w-100" type="submit">Entrar</button>
+          <div id="loginFeedback" class="form-feedback mt-3" role="status" aria-live="polite" tabindex="-1" hidden></div>
+          <hr class="my-4">
+          <p class="mb-0 text-center small">Ainda não participa? <a class="fw-bold" href="index.html#participar">Quero ser voluntário</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer py-4">
+  <div class="container footer-bottom border-0 pt-0 d-flex flex-column flex-md-row justify-content-between gap-2">
+    <span>© <span id="currentYear">2026</span> Conecta+. Conteúdo fictício. Projeto acadêmico demonstrativo.</span>
+    <a href="index.html" class="d-inline">Voltar à página inicial</a>
+  </div>
+</footer>
+</body>
+</html>
